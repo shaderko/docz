@@ -1,0 +1,30 @@
+---
+title: Plugin System
+order: 3
+---
+
+# Plugin System
+
+DocZ plugins are type-safe by default. Hooks and extension points are fully typed.
+
+```ts
+interface DocZPlugin<T extends PluginConfig = PluginConfig> {
+  name: string
+  version: string
+  onInit?: (ctx: InitContext) => void | Promise<void>
+  onBuild?: (ctx: BuildContext) => void | Promise<void>
+  mdxPlugins?: MDXPlugin[]
+  components?: ComponentMap
+  extends?: string[]
+}
+
+export function createPlugin<T>(config: T): DocZPlugin<T> {
+  return config as DocZPlugin<T>
+}
+```
+
+## Design goals
+
+- Full type safety for plugin authors
+- Composable and predictable hooks
+- Minimal runtime surface area

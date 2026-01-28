@@ -1,0 +1,11 @@
+{
+  "name": "@docz/mdx",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ]
+}

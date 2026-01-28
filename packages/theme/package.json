@@ -1,0 +1,15 @@
+{
+  "name": "@docz/theme",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "src/styles.css"
+  ],
+  "peerDependencies": {
+    "react": "^18.3.1"
+  }
+}

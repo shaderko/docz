@@ -1,0 +1,28 @@
+{
+  "name": "@docz/core",
+  "version": "0.0.0",
+  "type": "module",
+  "bin": {
+    "docz": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "runtime"
+  ],
+  "dependencies": {
+    "@mdx-js/react": "^3.0.0",
+    "@mdx-js/rollup": "^3.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-slug": "^6.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-mdx-frontmatter": "^5.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

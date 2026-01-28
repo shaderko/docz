@@ -1,0 +1,148 @@
+:root {
+  font-family: "Inter", system-ui, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+}
+
+.docz-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+.docz-sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  padding: 24px;
+}
+
+.docz-logo {
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.docz-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.docz-link {
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.docz-link.is-active {
+  font-weight: 600;
+}
+
+.docz-link:hover {
+  text-decoration: underline;
+}
+
+.docz-content {
+  padding: 32px;
+  max-width: 900px;
+}
+
+.docz-content :is(h1, h2, h3) {
+  line-height: 1.25;
+  margin: 24px 0 12px;
+}
+
+.docz-content h1 {
+  font-size: 32px;
+}
+
+.docz-content h2 {
+  font-size: 22px;
+}
+
+.docz-content h3 {
+  font-size: 18px;
+}
+
+.docz-content p {
+  margin: 0 0 16px;
+}
+
+.docz-content a {
+  color: #2563eb;
+}
+
+.docz-content .docz-anchor {
+  margin-left: 8px;
+  text-decoration: none;
+  opacity: 0;
+  font-size: 0.85em;
+  color: #64748b;
+}
+
+.docz-content :is(h1, h2, h3):hover .docz-anchor,
+.docz-content .docz-anchor:focus-visible {
+  opacity: 1;
+}
+
+.docz-content .docz-anchor-icon {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 2px 6px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.docz-content .docz-anchor:hover .docz-anchor-icon {
+  border-color: #cbd5f5;
+  color: #1d4ed8;
+}
+
+.docz-empty {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.docz-empty h2 {
+  margin: 0 0 8px;
+}
+
+.docz-empty p {
+  margin: 0 0 16px;
+  color: #475569;
+}
+
+.docz-empty-meta {
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.docz-empty-meta strong {
+  display: block;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.docz-empty-meta span {
+  color: #475569;
+  word-break: break-all;
+}
+
+@media (max-width: 900px) {
+  .docz-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .docz-sidebar {
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+}

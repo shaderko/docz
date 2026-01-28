@@ -1,0 +1,23 @@
+---
+title: Architecture
+order: 2
+---
+
+# Architecture
+
+DocZ is designed as a small core with clear extension points. Everything that can be a plugin should be a plugin.
+
+## Packages
+
+- @docz/core: CLI, config, plugin system
+- @docz/mdx: MDX processing pipeline
+- @docz/theme: default theme (pluggable)
+- create-docz: initializer
+
+## Layers
+
+1. Core loads config and plugins
+2. MDX pipeline transforms content
+3. Theme renders routes and layout
+
+Each layer is minimal, typed, and easy to replace.

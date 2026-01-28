@@ -1,0 +1,7 @@
+# Local planning docs
+
+docs-private/
+
+node_modules/
+dist/
+.docz/
