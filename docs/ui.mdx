@@ -1,0 +1,67 @@
+---
+title: UI System
+order: 7
+description: Shared UI primitives for consistent plugin and theme styling.
+---
+
+# UI System
+
+DocZ ships a small, typed UI registry so plugins and themes can reuse consistent components.
+
+## Default primitives
+
+- `Button` (`variant`: `primary | secondary | ghost`)
+- `Callout` (`tone`: `info | success | warning | danger`)
+- `Tabs` / `Tab`
+- `CodeBlock` (mapped to `<pre>` in MDX)
+
+These are intentionally minimal so the core stays clean. Themes can override any component.
+
+## Shadcn-style overrides
+
+The default theme ships a shadcn-inspired UI override. It keeps the API minimal but uses a more polished visual style.
+
+## Theme overrides
+
+Themes can export a `ui` object to replace any component.
+
+```ts
+import type { UIComponents } from '@docz/ui'
+
+export const ui: Partial<UIComponents> = {
+  Button: MyButton,
+  Callout: MyCallout
+}
+```
+
+## Plugin UI overrides
+
+Plugins can also supply UI overrides and DocZ will merge them with the active theme (theme overrides are applied last).
+
+## MDX usage
+
+DocZ automatically exposes these components inside MDX, so you can write:
+
+```mdx
+<Callout title="Heads up" tone="info">
+  This uses the shared UI system.
+</Callout>
+
+<Tabs>
+  <Tab value="one" label="One">First tab</Tab>
+  <Tab value="two" label="Two">Second tab</Tab>
+</Tabs>
+```
+
+## Using UI in React
+
+If you’re building custom components, use the UI registry directly:
+
+```ts
+import { useDoczUI } from '@docz/ui'
+
+export function FancyFooter() {
+  const { Button } = useDoczUI()
+  return <Button variant="secondary">Contact us</Button>
+}
+```

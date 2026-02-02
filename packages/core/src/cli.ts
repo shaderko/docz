@@ -3,6 +3,7 @@ import path from 'node:path'
 import { createServer, build } from 'vite'
 import { loadConfig } from './config.js'
 import { createViteConfig } from './vite.js'
+import { initializePlugins } from './plugins.js'
 
 async function run() {
   const [command] = process.argv.slice(2)
@@ -11,14 +12,16 @@ async function run() {
   switch (command) {
     case 'dev': {
       const config = await loadConfig(cwd)
-      const server = await createServer(createViteConfig(cwd, config))
+      const { mdx } = await initializePlugins(cwd, config)
+      const server = await createServer(createViteConfig(cwd, config, mdx))
       await server.listen()
       server.printUrls()
       return
     }
     case 'build': {
       const config = await loadConfig(cwd)
-      await build(createViteConfig(cwd, config))
+      const { mdx } = await initializePlugins(cwd, config)
+      await build(createViteConfig(cwd, config, mdx))
       return
     }
     case 'init': {

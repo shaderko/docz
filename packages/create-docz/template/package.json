@@ -1,0 +1,15 @@
+{
+  "name": "docz-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "docz dev",
+    "build": "docz build"
+  },
+  "dependencies": {
+    "@docz/core": "latest",
+    "@docz/theme": "latest",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

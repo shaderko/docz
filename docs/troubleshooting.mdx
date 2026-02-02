@@ -1,0 +1,24 @@
+---
+title: Troubleshooting
+order: 10
+sidebarSection: Reference
+sidebarPosition: 3
+---
+
+# Troubleshooting
+
+## “No docs found”
+
+- Make sure `docsDir` points to your MDX folder (default is `docs`).
+- Ensure the folder contains at least one `.md` or `.mdx` file.
+
+## “Page not found”
+
+- DocZ uses file-based routing. `/getting-started` maps to `docs/getting-started.mdx`.
+- Recheck file names and nested folder paths.
+
+## Vite optimize dependency errors
+
+- Stop the dev server.
+- Delete `node_modules/.vite` in your project.
+- Start `docz dev` again.

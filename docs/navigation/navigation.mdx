@@ -1,0 +1,45 @@
+---
+title: Navigation
+order: 4
+description: Folder-based routing with a tree sidebar.
+---
+
+# Navigation
+
+DocZ builds the sidebar directly from your `docs/` folder structure.
+
+## Folder tree
+
+```
+docs/
+  guides/
+    index.mdx        -> /guides
+    first-steps.mdx  -> /guides/first-steps
+    advanced.mdx     -> /guides/advanced
+  api/
+    index.mdx        -> /api
+    auth.mdx         -> /api/auth
+  release-notes.mdx  -> /release-notes
+```
+
+## How it renders
+
+- Each folder becomes a sidebar group.
+- `index.mdx` becomes the group label and a clickable link.
+- Groups are collapsible and auto‑open when the active page is inside.
+- Root-level pages render as top‑level links.
+
+## On this page
+
+DocZ renders a right‑hand table of contents based on `h2` and `h3` headings. Click any item to jump to that section.
+
+## Ordering
+
+Use frontmatter `order` to sort pages within a folder:
+
+```md
+---
+title: First steps
+order: 1
+---
+```

@@ -5,3 +5,4 @@ docs-private/
 node_modules/
 dist/
 .docz/
+*.tsbuildinfo

@@ -1,0 +1,44 @@
+---
+title: Theming
+order: 3
+description: Replace the layout and UI primitives while keeping the same API surface.
+---
+
+# Theming
+
+Themes provide the layout and can override UI primitives.
+
+## Layout
+
+A theme exports a `Layout` component used by DocZ.
+
+```ts
+export function Layout({ nav, children }: LayoutProps) {
+  return <div>{children}</div>
+}
+```
+
+## UI overrides
+
+Themes can override any shared UI primitive by exporting a `ui` object.
+
+```ts
+import type { UIComponents } from '@docz/ui'
+
+export const ui: Partial<UIComponents> = {
+  Button: MyButton,
+  Callout: MyCallout
+}
+```
+
+## Theme styles
+
+Themes can import their own CSS from within the theme package:
+
+```ts
+import './styles.css'
+```
+
+## Theme toggle
+
+The default theme includes a light/dark toggle with localStorage persistence.

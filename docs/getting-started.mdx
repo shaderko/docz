@@ -1,5 +1,6 @@
 ---
 title: Getting Started
+sidebarLabel: Start Here
 order: 1
 ---
 
@@ -7,11 +8,33 @@ order: 1
 
 DocZ is in active development. The first release focuses on a minimal, local-first workflow.
 
+## Create a project
+
+When DocZ is published, a new project will look like this:
+
+```bash
+npx create-docz my-docs
+cd my-docs
+npm install
+npm run dev
+```
+
+For local development inside this repo:
+
+```bash
+node packages/create-docz/bin/create-docz.js --local my-docs
+cd my-docs
+npm install
+npm run dev
+```
+
 ## CLI (v0.1)
 
-- docz init
-- docz dev
-- docz build
+- `docz init`
+- `docz dev`
+- `docz build`
+
+If you already have a folder, `docz init` will create a starter `docz.config.ts` and `docs/index.mdx`.
 
 ## Project layout
 
@@ -26,6 +49,54 @@ docs/
 docz.config.ts
 ```
 
+## Create a page
+
+Add a new MDX file under `docs/`. The file name becomes the URL path.
+
+```
+docs/
+  getting-started.mdx -> /getting-started
+  api/overview.mdx    -> /api/overview
+```
+
+## Frontmatter
+
+DocZ uses frontmatter for metadata and sidebar ordering.
+
+```md
+---
+title: API Overview
+description: How to use the SDK
+order: 2
+sidebarLabel: API
+---
+```
+
+- `order` sorts pages inside a folder.
+- `sidebarLabel` overrides the label shown in the sidebar.
+
+## Folder-based navigation
+
+The sidebar is derived from your folder structure.
+
+```
+docs/
+  guides/
+    index.mdx        -> /guides (section header)
+    first-steps.mdx  -> /guides/first-steps
+  api/
+    index.mdx        -> /api (section header)
+    auth.mdx         -> /api/auth
+```
+
+Folders render as collapsible sidebar groups. Each folder `index.mdx` becomes the group label (and a clickable link).
+
+If you want a root-level page grouped under a custom section, you can add `sidebarSection` to that page. Use `sidebarPosition` to order those sections.
+
 ## Local-first by default
 
 DocZ runs fully offline. No auth, no cloud, no telemetry.
+
+## Theme + code blocks
+
+The default theme ships with a light/dark toggle and code block highlighting via Shiki.

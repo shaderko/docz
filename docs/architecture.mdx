@@ -1,6 +1,7 @@
 ---
 title: Architecture
-order: 2
+description: A clean, minimal system with clear layers and type-safe extension points.
+order: 5
 ---
 
 # Architecture
@@ -12,12 +13,13 @@ DocZ is designed as a small core with clear extension points. Everything that ca
 - @docz/core: CLI, config, plugin system
 - @docz/mdx: MDX processing pipeline
 - @docz/theme: default theme (pluggable)
+- @docz/ui: shared UI primitives
 - create-docz: initializer
 
 ## Layers
 
 1. Core loads config and plugins
 2. MDX pipeline transforms content
-3. Theme renders routes and layout
+3. Runtime builds a route tree from the docs folder and renders the theme layout
 
 Each layer is minimal, typed, and easy to replace.

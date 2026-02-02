@@ -3,6 +3,7 @@
   "references": [
     { "path": "./packages/core" },
     { "path": "./packages/mdx" },
-    { "path": "./packages/theme" }
-  ]
+    { "path": "./packages/theme" },
+    { "path": "./packages/ui" },
+  ],
 }

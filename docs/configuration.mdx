@@ -1,0 +1,46 @@
+---
+title: Configuration
+order: 2
+description: Configure DocZ with a single docz.config.ts file.
+---
+
+# Configuration
+
+DocZ reads `docz.config.ts` from your project root.
+
+```ts
+import { defineConfig } from '@docz/core'
+
+export default defineConfig({
+  title: 'My Docs',
+  description: 'Local-first docs',
+  docsDir: 'docs',
+  theme: '@docz/theme',
+  plugins: ['./plugins/ui-overrides.ts']
+})
+```
+
+## Options
+
+- `title`: Site title.
+- `description`: Default meta description.
+- `docsDir`: Where MDX lives (default: `docs`).
+- `theme`: Theme package id (default: `@docz/theme`).
+- `plugins`: Plugin module specifiers for runtime UI/components.
+
+## Plugins in config
+
+`plugins` accepts module specifiers (strings) or inline plugin objects:
+
+```ts
+plugins: [
+  './plugins/seo.ts',
+  createPlugin({ name: 'inline', components: { Note: NoteComponent } })
+]
+```
+
+Only string entries are loaded in the browser (for UI and MDX components). Inline plugin objects still run in Node for build/dev hooks.
+
+## Code highlighting
+
+DocZ uses Shiki via `rehype-pretty-code` to highlight fenced code blocks in MDX.

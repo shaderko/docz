@@ -6,5 +6,8 @@
     "outDir": "dist",
     "types": ["node"]
   },
+  "references": [
+    { "path": "../ui" }
+  ],
   "include": ["src"]
 }

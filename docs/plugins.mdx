@@ -1,6 +1,6 @@
 ---
 title: Plugin System
-order: 3
+order: 6
 ---
 
 # Plugin System
@@ -10,12 +10,16 @@ DocZ plugins are type-safe by default. Hooks and extension points are fully type
 ```ts
 interface DocZPlugin<T extends PluginConfig = PluginConfig> {
   name: string
-  version: string
-  onInit?: (ctx: InitContext) => void | Promise<void>
-  onBuild?: (ctx: BuildContext) => void | Promise<void>
-  mdxPlugins?: MDXPlugin[]
+  version?: string
+  config?: T
+  ui?: Partial<UIComponents>
   components?: ComponentMap
+  mdxPlugins?: {
+    remarkPlugins?: PluggableList
+    rehypePlugins?: PluggableList
+  }
   extends?: string[]
+  onInit?: (ctx: InitContext) => void | Promise<void>
 }
 
 export function createPlugin<T>(config: T): DocZPlugin<T> {
@@ -28,3 +32,103 @@ export function createPlugin<T>(config: T): DocZPlugin<T> {
 - Full type safety for plugin authors
 - Composable and predictable hooks
 - Minimal runtime surface area
+
+## Shared UI registry
+
+Plugins can rely on a shared UI system for consistent styling. The UI registry can be overridden by themes, so plugins stay visually aligned with the active theme.
+
+## Plugin context (draft)
+
+Plugins receive a minimal context that exposes the merged UI registry and helpers to add components or MDX plugins.
+
+```ts
+import { createPlugin } from '@docz/core'
+
+export default createPlugin({
+  name: 'my-plugin',
+  components: {
+    Badge: ({ children }) => <span>{children}</span>
+  },
+  onInit(ctx) {
+    ctx.addUI({
+      Button: FancyButton
+    })
+    ctx.addComponents({
+      Note: NoteComponent
+    })
+    ctx.addRemarkPlugins([remarkGfm])
+  }
+})
+```
+
+`onInit` runs in Node (dev/build). Components and UI overrides are read in the browser only when plugins are listed as module specifiers.
+
+## MDX hooks
+
+Plugins can extend MDX with remark/rehype plugins:
+
+```ts
+import { createPlugin } from '@docz/core'
+import remarkGfm from 'remark-gfm'
+import rehypeSlug from 'rehype-slug'
+
+export default createPlugin({
+  name: 'mdx-enhancer',
+  mdxPlugins: {
+    remarkPlugins: [remarkGfm],
+    rehypePlugins: [rehypeSlug]
+  }
+})
+```
+
+You can also add them in `onInit`:
+
+```ts
+export default createPlugin({
+  name: 'mdx-runtime',
+  onInit(ctx) {
+    ctx.addRemarkPlugins([remarkGfm])
+  }
+})
+```
+
+## MDX components
+
+Plugins can register React components that are available inside MDX.
+
+```ts
+export default createPlugin({
+  name: 'notes',
+  components: {
+    Note: ({ children }) => <div className="note">{children}</div>
+  }
+})
+```
+
+## Plugin composition
+
+Plugins can declare dependencies with `extends` so they run in order.
+
+```ts
+export default createPlugin({
+  name: 'my-plugin',
+  extends: ['base-plugin'],
+  onInit(ctx) {
+    // base-plugin has already run
+  }
+})
+```
+
+## Configuring plugins
+
+For now, runtime UI overrides load plugins by module specifier.
+
+```ts
+import { defineConfig } from '@docz/core'
+
+export default defineConfig({
+  plugins: ['@docz/plugin-example', './plugins/ui-overrides.ts']
+})
+```
+
+Inline plugin objects are still useful for type checks, but only string entries are loaded in the browser. Plugin modules should default-export a plugin created with `createPlugin`.

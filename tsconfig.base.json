@@ -9,6 +9,14 @@
     "sourceMap": true,
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
-    "resolveJsonModule": true
-  }
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@docz/core": ["packages/core/src/index.ts"],
+      "@docz/mdx": ["packages/mdx/src/index.ts"],
+      "@docz/theme": ["packages/theme/src/index.tsx"],
+      "@docz/ui": ["packages/ui/src/index.tsx"],
+      "@docz/ui/*": ["packages/ui/src/*"],
+    },
+  },
 }

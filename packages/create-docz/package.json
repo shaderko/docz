@@ -1,0 +1,9 @@
+{
+  "name": "create-docz",
+  "version": "0.0.0",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "create-docz": "./bin/create-docz.js"
+  }
+}
